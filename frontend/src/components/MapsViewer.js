@@ -370,12 +370,32 @@ const MapsViewer = () => {
                 {/* Check if it's panorama - use PhotoSphereViewer */}
                 {currentMapType === 'panorama' ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {displayedFiles.map((map) => (
+                    {displayedFiles.map((map, index) => (
                       <button
                         key={map.id}
                         onClick={() => setSelectedPanorama({
                           url: convertToMaxHDUrl(map.thumbnailLink || map.webViewLink),
-                          title: map.name
+                          title: map.name,
+                          panoramaData: {
+                            id: map.id,
+                            name: map.name,
+                            defaultPitch: 0,
+                            defaultYaw: 0,
+                            gpsCoordinates: map.gpsCoordinates || null,
+                            pointsOfInterest: [
+                              { label: 'North', position: { yaw: 0, pitch: 0 }, icon: '🧭' },
+                              { label: 'East', position: { yaw: Math.PI / 2, pitch: 0 }, icon: '➡️' },
+                              { label: 'South', position: { yaw: Math.PI, pitch: 0 }, icon: '⬇️' },
+                              { label: 'West', position: { yaw: -Math.PI / 2, pitch: 0 }, icon: '⬅️' }
+                            ]
+                          },
+                          allPanoramas: displayedFiles.map((pano, idx) => ({
+                            id: pano.id,
+                            name: pano.name,
+                            thumbnailLink: pano.thumbnailLink,
+                            hdUrl: convertToMaxHDUrl(pano.thumbnailLink || pano.webViewLink),
+                            webViewLink: pano.webViewLink
+                          }))
                         })}
                         className="bg-white border-2 border-gray-200 rounded-xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all text-left"
                         data-testid={`panorama-${map.id}`}
@@ -395,6 +415,9 @@ const MapsViewer = () => {
                             <div className="text-white text-5xl opacity-0 hover:opacity-100 transition-opacity">
                               360°
                             </div>
+                          </div>
+                          <div className="absolute top-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
+                            {index + 1} of {displayedFiles.length}
                           </div>
                         </div>
                         <div className="p-4">
