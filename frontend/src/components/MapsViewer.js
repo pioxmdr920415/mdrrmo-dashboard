@@ -527,6 +527,8 @@ const MapsViewer = () => {
           <PhotoSphereViewer
             imageUrl={selectedPanorama.url}
             title={selectedPanorama.title}
+            panoramaData={selectedPanorama.panoramaData}
+            allPanoramas={selectedPanorama.allPanoramas || []}
             onClose={() => setSelectedPanorama(null)}
           />
         </Suspense>
