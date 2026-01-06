@@ -1,17 +1,32 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { X, ZoomIn, ZoomOut, Maximize2, RotateCw, Move, RefreshCw } from 'lucide-react';
+import { X, ZoomIn, ZoomOut, Maximize2, RotateCw, Move, RefreshCw, MapPin, Smartphone, Image as ImageIcon, Grid3x3 } from 'lucide-react';
 
 // Import photo-sphere-viewer v5 and its CSS
 import { Viewer } from '@photo-sphere-viewer/core';
 import '@photo-sphere-viewer/core/index.css';
 
-const PhotoSphereViewer = ({ imageUrl, title, onClose }) => {
+// Import plugins
+import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
+import '@photo-sphere-viewer/markers-plugin/index.css';
+import { VirtualTourPlugin } from '@photo-sphere-viewer/virtual-tour-plugin';
+import '@photo-sphere-viewer/virtual-tour-plugin/index.css';
+import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
+import { ResolutionPlugin } from '@photo-sphere-viewer/resolution-plugin';
+import { SettingsPlugin } from '@photo-sphere-viewer/settings-plugin';
+import '@photo-sphere-viewer/settings-plugin/index.css';
+import { GalleryPlugin } from '@photo-sphere-viewer/gallery-plugin';
+import '@photo-sphere-viewer/gallery-plugin/index.css';
+
+const PhotoSphereViewer = ({ imageUrl, title, onClose, panoramaData, allPanoramas = [] }) => {
   const viewerRef = useRef(null);
   const containerRef = useRef(null);
   const [viewer, setViewer] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
+  const [gyroscopeEnabled, setGyroscopeEnabled] = useState(false);
+  const [showGallery, setShowGallery] = useState(false);
+  const [imageQuality, setImageQuality] = useState('HD');
 
   const initViewer = useCallback(async () => {
     if (!containerRef.current || !imageUrl) return;
