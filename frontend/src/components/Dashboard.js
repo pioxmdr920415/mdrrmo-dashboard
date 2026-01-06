@@ -286,23 +286,7 @@ const Dashboard = () => {
         <Header />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Welcome Section */}
-        <div className={`mb-8 p-8 rounded-2xl backdrop-blur-xl border transition-all duration-300 ${
-          isDarkMode
-            ? 'bg-gray-800/50 border-gray-700/50 shadow-2xl'
-            : 'bg-white/80 border-white/50 shadow-xl'
-        }`}>
-          <h1 className={`text-3xl font-bold mb-2 transition-colors ${
-            isDarkMode ? 'text-white' : 'text-gray-900'
-          }`}>
-            Welcome to MDRRMO Dashboard
-          </h1>
-          <p className={`transition-colors ${
-            isDarkMode ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-            Select a module below to get started with your management tasks
-          </p>
-        </div>
+       
 
         {/* Modules Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="dashboard-modules">
